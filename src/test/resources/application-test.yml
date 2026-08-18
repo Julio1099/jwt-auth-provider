@@ -1,0 +1,22 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:jwt_auth_provider;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+  mail:
+    host: localhost
+    port: 1025
+
+app:
+  jwt:
+    secret: Y2hhbmdlLXRoaXMtZGV2ZWxvcG1lbnQtc2VjcmV0LWJlZm9yZS1wcm9kdWN0aW9uLXVzZS1qd3QtYXV0aC1wcm92aWRlcg==
+    access-token-expiration: PT30M
+  password-reset:
+    token-expiration: PT30M
+    url: http://localhost:3000/reset-password

@@ -1,0 +1,42 @@
+spring:
+  application:
+    name: jwt-auth-provider
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:jwt_auth_provider}
+    username: ${DB_USERNAME:jwt_auth_provider}
+    password: ${DB_PASSWORD:jwt_auth_provider}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  flyway:
+    enabled: true
+  mail:
+    host: ${SMTP_HOST:localhost}
+    port: ${SMTP_PORT:1025}
+    username: ${SMTP_USERNAME:}
+    password: ${SMTP_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: ${SMTP_AUTH:false}
+          starttls:
+            enable: ${SMTP_STARTTLS:false}
+
+server:
+  port: ${SERVER_PORT:8080}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:Y2hhbmdlLXRoaXMtZGV2ZWxvcG1lbnQtc2VjcmV0LWJlZm9yZS1wcm9kdWN0aW9uLXVzZS1qd3QtYXV0aC1wcm92aWRlcg==}
+    access-token-expiration: ${JWT_ACCESS_TOKEN_EXPIRATION:PT30M}
+  password-reset:
+    token-expiration: ${PASSWORD_RESET_TOKEN_EXPIRATION:PT30M}
+    url: ${PASSWORD_RESET_URL:http://localhost:3000/reset-password}
