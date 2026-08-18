@@ -1,0 +1,53 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: jwt-auth-postgres
+    environment:
+      POSTGRES_DB: jwt_auth_provider
+      POSTGRES_USER: jwt_auth_provider
+      POSTGRES_PASSWORD: jwt_auth_provider
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U jwt_auth_provider -d jwt_auth_provider"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: jwt-auth-mailpit
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+
+  api:
+    build: .
+    container_name: jwt-auth-api
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mailpit:
+        condition: service_started
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: jwt_auth_provider
+      DB_USERNAME: jwt_auth_provider
+      DB_PASSWORD: jwt_auth_provider
+      SMTP_HOST: mailpit
+      SMTP_PORT: 1025
+      SMTP_AUTH: false
+      SMTP_STARTTLS: false
+      MAIL_FROM: no-reply@jwt-auth-provider.local
+      JWT_SECRET: ${JWT_SECRET:-Y2hhbmdlLXRoaXMtZGV2ZWxvcG1lbnQtc2VjcmV0LWJlZm9yZS1wcm9kdWN0aW9uLXVzZS1qd3QtYXV0aC1wcm92aWRlcg==}
+      JWT_ACCESS_TOKEN_EXPIRATION: PT30M
+      PASSWORD_RESET_TOKEN_EXPIRATION: PT30M
+      PASSWORD_RESET_URL: http://localhost:3000/reset-password
+    ports:
+      - "8080:8080"
+
+volumes:
+  postgres_data:
