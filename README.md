@@ -16,12 +16,14 @@ API REST de autenticacao para portfolio, com cadastro, login, perfil autenticado
 - Flyway
 - JavaMailSender
 - Springdoc OpenAPI / Swagger
-- Docker e Docker Compose via terminal
+- Docker CLI e Docker Compose via terminal
 - H2 apenas para testes automatizados
 
 Flyway foi usado como ferramenta de migrations. Liquibase seria uma alternativa valida, mas manter as duas no mesmo projeto pequeno deixaria a manutencao desnecessariamente confusa.
 
 ## Como rodar
+
+O projeto foi preparado para uso pelo terminal com Docker CLI (`docker` e `docker compose`). Nao ha dependencia de fluxo visual pelo Docker Desktop.
 
 Suba banco e SMTP local:
 
