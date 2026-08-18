@@ -9,6 +9,7 @@ import com.julio.jwt_auth_provider.auth.dto.ResetPasswordRequest;
 import com.julio.jwt_auth_provider.auth.password.PasswordResetService;
 import com.julio.jwt_auth_provider.user.dto.UserResponse;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.security.SecurityRequirements;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -36,24 +37,28 @@ public class AuthController {
 	@PostMapping("/auth/register")
 	@ResponseStatus(HttpStatus.CREATED)
 	@Operation(summary = "Register a user and return a JWT")
+	@SecurityRequirements
 	public AuthResponse register(@Valid @RequestBody RegisterRequest request) {
 		return authService.register(request);
 	}
 
 	@PostMapping("/auth/login")
 	@Operation(summary = "Authenticate a user and return a JWT")
+	@SecurityRequirements
 	public AuthResponse login(@Valid @RequestBody LoginRequest request) {
 		return authService.login(request);
 	}
 
 	@PostMapping("/auth/forgot-password")
 	@Operation(summary = "Send password reset instructions if the email exists")
+	@SecurityRequirements
 	public MessageResponse forgotPassword(@Valid @RequestBody ForgotPasswordRequest request) {
 		return passwordResetService.requestPasswordReset(request);
 	}
 
 	@PostMapping("/auth/reset-password")
 	@Operation(summary = "Reset a password using a valid reset token")
+	@SecurityRequirements
 	public MessageResponse resetPassword(@Valid @RequestBody ResetPasswordRequest request) {
 		return passwordResetService.resetPassword(request);
 	}
