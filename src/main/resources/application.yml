@@ -40,3 +40,5 @@ app:
   password-reset:
     token-expiration: ${PASSWORD_RESET_TOKEN_EXPIRATION:PT30M}
     url: ${PASSWORD_RESET_URL:http://localhost:3000/reset-password}
+  mail:
+    from: ${MAIL_FROM:no-reply@jwt-auth-provider.local}

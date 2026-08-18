@@ -2,6 +2,7 @@ package com.julio.jwt_auth_provider.common;
 
 import com.julio.jwt_auth_provider.auth.exception.EmailAlreadyInUseException;
 import com.julio.jwt_auth_provider.auth.exception.InvalidCredentialsException;
+import com.julio.jwt_auth_provider.auth.exception.InvalidPasswordResetTokenException;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
@@ -48,6 +49,15 @@ public class GlobalExceptionHandler {
 	) {
 		return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
 				.body(ApiError.of(HttpStatus.UNAUTHORIZED, exception.getMessage(), request));
+	}
+
+	@ExceptionHandler(InvalidPasswordResetTokenException.class)
+	public ResponseEntity<ApiError> handleInvalidPasswordResetToken(
+			InvalidPasswordResetTokenException exception,
+			HttpServletRequest request
+	) {
+		return ResponseEntity.badRequest()
+				.body(ApiError.of(HttpStatus.BAD_REQUEST, exception.getMessage(), request));
 	}
 
 	@ExceptionHandler(DataIntegrityViolationException.class)
